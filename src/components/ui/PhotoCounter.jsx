@@ -66,7 +66,7 @@ const PhotoCounter = () => {
                 {!needMoreImages && letter1Unlocked && !letter1Viewed && (
                     <div className="mt-1 p-2 bg-pink-500/20 rounded text-center border border-pink-500/30">
                         <div className="text-pink-300 text-xs font-semibold">
-                            💌 Hãy xem lời đầu
+                            💌 Hãy xem thư ngỏ
                         </div>
                         <div className="text-pink-200/80 text-[10px] mt-0.5">
                             để hoàn thành hành trình
@@ -90,10 +90,10 @@ const PhotoCounter = () => {
                 {allLettersViewed && (
                     <div className="mt-2 pt-2 border-t border-gold-luxury/30 text-center">
                         <div className="text-gold-400 font-bold text-base animate-pulse mb-1">
-                            🎆 Happy New Year 🎆
+                            🎆 Happy Anniversary 🎆
                         </div>
                         <div className="text-gold-300/80 text-[10px]">
-                            Chúc em năm mới hạnh phúc! ✨
+                            Chúc em bên anh thật hạnh phúc! ✨
                         </div>
                     </div>
                 )}

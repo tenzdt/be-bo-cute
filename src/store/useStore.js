@@ -48,28 +48,10 @@ const useStore = create((set, get) => ({
             const viewedImages = images.filter(p => p.viewed);
             const viewedImageCount = viewedImages.length;
 
-            // Đếm xem đã xem letter nào chưa
-            const letter1Viewed = updatedPhotos.find(p => p.letterId === 'letter-1')?.viewed;
-            const letter2Viewed = updatedPhotos.find(p => p.letterId === 'letter-2')?.viewed;
-
             // Unlock letter-1 nếu đã xem 5 ảnh
             if (viewedImageCount >= 5) {
                 updatedPhotos = updatedPhotos.map(p => 
                     p.letterId === 'letter-1' ? { ...p, locked: false } : p
-                );
-            }
-
-            // Unlock letter-2 nếu đã xem letter-1
-            if (letter1Viewed) {
-                updatedPhotos = updatedPhotos.map(p => 
-                    p.letterId === 'letter-2' ? { ...p, locked: false } : p
-                );
-            }
-
-            // Unlock letter-3 nếu đã xem letter-2
-            if (letter2Viewed) {
-                updatedPhotos = updatedPhotos.map(p => 
-                    p.letterId === 'letter-3' ? { ...p, locked: false } : p
                 );
             }
 

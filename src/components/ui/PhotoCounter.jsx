@@ -6,13 +6,13 @@ const PhotoCounter = () => {
     
     // Tính toán số lượng cho từng loại
     const imagePhotos = photos.filter(p => p.tag === 'image' || (p.tag === 'letter' && !p.letterId)); // Images + letters thường
-    const specialLetters = photos.filter(p => p.letterId); // CHỈ 3 letters đặc biệt (có letterId)
+    const specialLetters = photos.filter(p => p.letterId); // Letters đặc biệt (có letterId)
     
     const viewedImages = imagePhotos.filter(p => p.viewed).length;
-    const viewedLetters = specialLetters.filter(p => p.viewed).length; // Chỉ đếm 3 letters đặc biệt
+    const viewedLetters = specialLetters.filter(p => p.viewed).length; // Chỉ đếm letters đặc biệt
     
     const totalImages = imagePhotos.length;
-    const totalLetters = specialLetters.length; // Luôn là 3
+    const totalLetters = specialLetters.length;
     const totalViewed = viewedImages + viewedLetters;
     const totalPhotos = imagePhotos.length + specialLetters.length;
     
@@ -22,17 +22,11 @@ const PhotoCounter = () => {
     
     // Check letter status
     const letter1 = photos.find(p => p.letterId === 'letter-1');
-    const letter2 = photos.find(p => p.letterId === 'letter-2');
-    const letter3 = photos.find(p => p.letterId === 'letter-3');
     
     const letter1Unlocked = letter1 && !letter1.locked;
     const letter1Viewed = letter1 && letter1.viewed;
-    const letter2Unlocked = letter2 && !letter2.locked;
-    const letter2Viewed = letter2 && letter2.viewed;
-    const letter3Unlocked = letter3 && !letter3.locked;
-    const letter3Viewed = letter3 && letter3.viewed;
     
-    const allLettersViewed = letter1Viewed && letter2Viewed && letter3Viewed;
+    const allLettersViewed = totalLetters > 0 && viewedLetters === totalLetters;
 
     return (
         <div className="fixed bottom-4 left-4 glass-panel rounded-lg p-3 z-40 pointer-events-none">
@@ -75,34 +69,12 @@ const PhotoCounter = () => {
                             💌 Hãy xem lời đầu
                         </div>
                         <div className="text-pink-200/80 text-[10px] mt-0.5">
-                            để mở khóa lời giữa
-                        </div>
-                    </div>
-                )}
-                
-                {letter1Viewed && letter2Unlocked && !letter2Viewed && (
-                    <div className="mt-1 p-2 bg-purple-500/20 rounded text-center border border-purple-500/30">
-                        <div className="text-purple-300 text-xs font-semibold">
-                            💌 Hãy xem lời giữa
-                        </div>
-                        <div className="text-purple-200/80 text-[10px] mt-0.5">
-                            để mở khóa lời kết
-                        </div>
-                    </div>
-                )}
-                
-                {letter2Viewed && letter3Unlocked && !letter3Viewed && (
-                    <div className="mt-1 p-2 bg-blue-500/20 rounded text-center border border-blue-500/30 animate-pulse">
-                        <div className="text-blue-300 text-xs font-semibold">
-                            💌 Hãy xem lời kết
-                        </div>
-                        <div className="text-blue-200/80 text-[10px] mt-0.5">
                             để hoàn thành hành trình
                         </div>
                     </div>
                 )}
                 
-                {/* Letters - Luôn hiện 0/3 từ đầu */}
+                {/* Letters */}
                 <div className="flex items-center gap-2">
                     <span className="text-xl">✉️</span>
                     <span className="text-pink-400 font-semibold">
@@ -114,7 +86,7 @@ const PhotoCounter = () => {
                     )}
                 </div>
 
-                {/* Happy New Year - Khi xem hết 3 letters */}
+                {/* Happy New Year - Khi xem hết letters */}
                 {allLettersViewed && (
                     <div className="mt-2 pt-2 border-t border-gold-luxury/30 text-center">
                         <div className="text-gold-400 font-bold text-base animate-pulse mb-1">
